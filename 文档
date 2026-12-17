@@ -1,17 +1,17 @@
-快应用短剧信息查询开放接口接入文档
+短剧素材库信息查询开放接口接入文档
 
 一、请求示例
-接口地址：https://qappcenter.vivo.com.cn/playlet-openapi/query
+接口地址：https://api.example.com/playlet/query
 请求方式：GET
 1、请求参数：
 
 字段名	字段类型	是否必填	含义	示例
-fcPlayletId	String	是	短剧id	FUNSHION9538019
+fcPlayletId	String	是	短剧id	YOUR_PLAYLET_ID
 supportH265	Boolean	否	是否支持H265，true优先返回H265格式的链接	true
-accessKeyId	String	是	vivo分配的唯一标识	test
+accessKeyId	String	是	服务商分配的唯一标识	test
 timestamp	Long	是	时间戳，有效期5分钟	1754884931955
 sign	String	是	签名	1d97a0c85f6ed9193326fb042600c0fb7713abc66898720766c8c5f444e2c9fd
-请求示例：https://qappcenter.vivo.com.cn/playlet-openapi/query?accessKeyId=test&timestamp=1754884931955&sign=1d97a0c85f6ed9193326fb042600c0fb7713abc66898720766c8c5f444e2c9fd&fcPlayletId=FUNSHION9538019&supportH265=true
+请求示例：https://api.example.com/playlet/query?accessKeyId=test&timestamp=1754884931955&sign=1d97a0c85f6ed9193326fb042600c0fb7713abc66898720766c8c5f444e2c9fd&fcPlayletId=YOUR_PLAYLET_ID&supportH265=true
 2、响应参数
 
 字段名	字段类型	含义	示例
@@ -61,9 +61,9 @@ episodeDetails	List<Object>	短剧剧集信息
  29  }
 二、签名方式
 将所有参数以key=value的形式按参数名的字母升序排列，以&拼接，得到正确的字串应如下所示：
-示例1、提交supportH265参数：accessKeyId=test&accessKeySecret=Pr7K6pHZLEvs74ywUrggQ6lxiHZJptyp&fcPlayletId=FUNSHION9538019&supportH265=true&timestamp=1754884931955
-示例2、不提交supportH256参数：accessKeyId=test&accessKeySecret=Pr7K6pHZLEvs74ywUrggQ6lxiHZJptyp&fcPlayletId=FUNSHION9538019&timestamp=1754884931955
-再以accessKeySecret为密钥，使用SHA256算法签名对上述字串进行哈希运算，并将结果转换为16进制字符串。其中，accessKeyId及accessKeySecret在对接时由vivo分配。
+示例1、提交supportH265参数：accessKeyId=test&accessKeySecret=your_access_key_secret&fcPlayletId=YOUR_PLAYLET_ID&supportH265=true&timestamp=1754884931955
+示例2、不提交supportH256参数：accessKeyId=test&accessKeySecret=your_access_key_secret&fcPlayletId=YOUR_PLAYLET_ID&timestamp=1754884931955
+再以accessKeySecret为密钥，使用SHA256算法签名对上述字串进行哈希运算，并将结果转换为16进制字符串。其中，accessKeyId及accessKeySecret在对接时由服务商分配。
 以Java代码为例：
   1  Mac mac = Mac.getInstance("HmacSHA256");
   2  SecretKeySpec secretKeySpec = new SecretKeySpec("yourSecret".getBytes(StandardCharsets.UTF_8), "HmacSHA256");
