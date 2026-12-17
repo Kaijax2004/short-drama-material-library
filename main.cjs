@@ -51,11 +51,11 @@ function loadEnv() {
     } else {
         // 创建默认配置
         console.log('创建默认配置文件...');
-        const defaultEnv = `ACCESS_KEY_ID=4N8shY43VzNR4QWC
-ACCESS_KEY_SECRET=ipiQ07IAPC7JBmJv9LjKrhGTeN1qAoDo
-VIVO_API_URL=https://qappcenter.vivo.com.cn/playlet-openapi/query
+        const defaultEnv = `ACCESS_KEY_ID=your_access_key_id
+ACCESS_KEY_SECRET=your_access_key_secret
+PLAYLET_API_URL=https://api.example.com/playlet/query
 PORT=3000
-ACCESS_PASSWORD=vivo2026`;
+ACCESS_PASSWORD=kaijax2026`;
         fs.writeFileSync(envPath, defaultEnv);
         // 重新加载
         loadEnv();
@@ -74,7 +74,7 @@ function fetchUrl(url, options = {}) {
             port: urlObj.port || (urlObj.protocol === 'https:' ? 443 : 80),
             path: urlObj.pathname + urlObj.search,
             method: options.method || 'GET',
-            headers: options.headers || { 'User-Agent': 'vivo-playlet-tool/1.1.0' },
+            headers: options.headers || { 'User-Agent': 'short-drama-material-library/1.1.0' },
             timeout: 30000
         };
 
@@ -146,7 +146,7 @@ function startServer() {
             
             const ACCESS_KEY_ID = process.env.ACCESS_KEY_ID || '4N8shY43VzNR4QWC';
             const ACCESS_KEY_SECRET = process.env.ACCESS_KEY_SECRET || 'ipiQ07IAPC7JBmJv9LjKrhGTeN1qAoDo';
-            const VIVO_API_URL = process.env.VIVO_API_URL || 'https://qappcenter.vivo.com.cn/playlet-openapi/query';
+            const PLAYLET_API_URL = process.env.PLAYLET_API_URL || 'https://api.example.com/playlet/query';
             
             const appPath = getAppPath();
             const expressApp = express();
@@ -220,8 +220,8 @@ function startServer() {
                         .map(key => `${encodeURIComponent(key)}=${encodeURIComponent(finalParams[key])}`)
                         .join('&');
 
-                    const url = `${VIVO_API_URL}?${queryString}`;
-                    console.log('请求vivo API:', fcPlayletId);
+                    const url = `${PLAYLET_API_URL}?${queryString}`;
+                    console.log('请求短剧素材 API:', fcPlayletId);
 
                     const response = await fetchUrl(url);
                     if (!response.ok) {
@@ -340,7 +340,7 @@ function createWindow() {
         height: 800,
         minWidth: 800,
         minHeight: 600,
-        title: 'vivo短剧素材库工具',
+        title: '短剧素材库工具',
         webPreferences: {
             nodeIntegration: false,
             contextIsolation: true
