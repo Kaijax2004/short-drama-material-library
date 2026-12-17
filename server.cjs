@@ -27,7 +27,7 @@ function startServer() {
   // ===== 配置信息（从环境变量读取）=====
   const ACCESS_KEY_ID = process.env.ACCESS_KEY_ID;
   const ACCESS_KEY_SECRET = process.env.ACCESS_KEY_SECRET;
-  const VIVO_API_URL = process.env.VIVO_API_URL || 'https://qappcenter.vivo.com.cn/playlet-openapi/query';
+  const PLAYLET_API_URL = process.env.PLAYLET_API_URL || 'https://api.example.com/playlet/query';
   const PORT = process.env.PORT || 3000;
 
   // 验证必要的环境变量
@@ -118,14 +118,14 @@ function startServer() {
         .map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(finalParams[key])}`)
         .join('&');
 
-      const url = `${VIVO_API_URL}?${queryString}`;
+      const url = `${PLAYLET_API_URL}?${queryString}`;
 
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 30000);
 
       const response = await fetch(url, {
         signal: controller.signal,
-        headers: { 'User-Agent': 'vivo-playlet-tool/1.1.0' }
+        headers: { 'User-Agent': 'short-drama-material-library/1.1.0' }
       });
       
       clearTimeout(timeoutId);
@@ -139,7 +139,7 @@ function startServer() {
       res.json(data);
 
     } catch (err) {
-      console.error('❌ 调用 vivo 接口出错：', err.message);
+      console.error('❌ 调用短剧素材接口出错：', err.message);
       res.status(500).json({ code: -1, msg: err.message || '服务器内部错误' });
     }
   });
