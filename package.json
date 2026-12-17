@@ -1,16 +1,16 @@
 {
-  "name": "vivo-playlet-tool",
+  "name": "short-drama-material-library",
   "version": "1.1.0",
-  "description": "vivo 短剧素材库查询工具",
+  "description": "短剧素材库查询工具",
   "type": "module",
   "main": "main.cjs",
   "scripts": {
     "start": "node server.js",
     "electron": "electron .",
-    "build:win": "electron-packager . vivo短剧素材库工具 --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/dist$\" --ignore=\"^/\\.git\" --ignore=\"\\.env\\.example$\" --ignore=\"README\\.md$\" --ignore=\"\\.gitignore$\" --ignore=\"^/server\\.js$\" --ignore=\"^/server\\.cjs$\"",
+    "build:win": "electron-packager . 短剧素材库工具 --platform=win32 --arch=x64 --out=dist --overwrite --ignore=\"^/dist$\" --ignore=\"^/\\.git\" --ignore=\"\\.env\\.example$\" --ignore=\"README\\.md$\" --ignore=\"\\.gitignore$\" --ignore=\"^/server\\.js$\" --ignore=\"^/server\\.cjs$\"",
     "setup": "npm install"
   },
-  "keywords": ["vivo", "短剧", "素材库"],
+  "keywords": [ "短剧", "素材库"],
   "author": "",
   "license": "MIT",
   "dependencies": {
