@@ -13,7 +13,7 @@ const CONFIG = {
 };
 
 // 登录状态管理
-const AUTH_KEY = 'vivo_playlet_auth';
+const AUTH_KEY = 'short_drama_material_auth';
 const AUTH_TOKEN = 'authenticated_' + Date.now();
 
 // 获取访问密码配置
@@ -21,10 +21,10 @@ async function getAccessPassword() {
     try {
         // 从服务器获取配置（实际项目中应该通过安全的方式获取）
         // 这里为了演示，暂时使用默认密码
-        return 'vivo2026'; // 更新密码
+        return 'kaijax2026'; // 更新密码
     } catch (err) {
         console.error('获取配置失败:', err);
-        return 'vivo2026'; // 降级到默认密码
+        return 'kaijax2026'; // 降级到默认密码
     }
 }
 
